@@ -1,45 +1,4 @@
-// import Card from "@mui/material/Card";
-// import CardContent from "@mui/material/CardContent";
-// import Typography from "@mui/material/Typography";
-// import "./InfoBox.css";
-
-// export default function InfoBox({ info }) {
-
-
-
-//   if (!info) return null;   
-
-//   return (
-//     <div className="InfoBox">
-//       <Card sx={{ maxWidth: 345 }}>
-//         <CardContent>
-//           <Typography variant="h5">
-//             {info.city}
-//           </Typography>
-
-//           <Typography>
-//             Temperature: {info.temp}°C
-//           </Typography>
-//           <Typography>
-//             Min: {info.tempMin}°C | Max: {info.tempMax}°C
-//           </Typography>
-//           <Typography>
-//             Humidity: {info.humidity}%
-//           </Typography>
-//           <Typography>
-//             Feels Like: {info.feelsLike}°C
-//           </Typography>
-//           <Typography>
-//             Weather: {info.weather}
-//           </Typography>
-//         </CardContent>
-//       </Card>
-//     </div>
-//   );
-// }
-
-
-
+  
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import CardMedia from "@mui/material/CardMedia";
@@ -48,9 +7,9 @@ import "./InfoBox.css";
 
 export default function InfoBox({ info }) {
 
-  // 🔴 VERY IMPORTANT GUARD
+  
   if (!info) {
-    return null;   // page blank nai thase
+    return null;   
   }
 
   let imageUrl =
@@ -78,20 +37,20 @@ export default function InfoBox({ info }) {
         <Card sx={{ maxWidth: 345 }}>
           <CardMedia sx={{ height: 180 }} image={imageUrl} />
 
-          <CardContent>
-            <Typography variant="h5">
-              {info.city} {weatherIcon}
-            </Typography>
+<CardContent>
+  <Typography variant="h5">
+    {info.city} {weatherIcon}
+  </Typography>
 
-            <Typography variant="body2">
-              <p>🌡️ Temp: {info.temp}°C</p>
-              <p>💧 Humidity: {info.humidity}%</p>
-              <p>⬇️ Min: {info.tempMin}°C</p>
-              <p>⬆️ Max: {info.tempMax}°C</p>
-              <p>Weather: {info.weather}</p>
-              <p>Feels Like: {info.feelsLike}°C</p>
-            </Typography>
-          </CardContent>
+  <Typography variant="body2" component="div">
+    🌡️ Temp: {info.temp}°C<br />
+    💧 Humidity: {info.humidity}%<br />
+    ⬇️ Min: {info.tempMin}°C<br />
+    ⬆️ Max: {info.tempMax}°C<br />
+    Weather: {info.weather}<br />
+    Feels Like: {info.feelsLike}°C
+  </Typography>
+</CardContent>
         </Card>
       </div>
     </div>

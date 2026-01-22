@@ -1,3 +1,4 @@
+
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
 import  { useState } from "react";
@@ -8,9 +9,11 @@ export default function SearchBox({ updateInfo }) {
   let [error, setError] = useState(false);
 
   const API_URL = "https://api.openweathermap.org/data/2.5/weather";
-  const API_KEY = "f8083590a1802405c58086cf4429af2f";
+
+  const API_KEY =  import.meta.env.VITE_API_KEY;
 
   let getWeatherInfo = async () => {
+    // eslint-disable-next-line
     try {
       let response = await fetch(
         `${API_URL}?q=${city}&appid=${API_KEY}&units=metric`
@@ -26,9 +29,9 @@ export default function SearchBox({ updateInfo }) {
         feelsLike: jsonResponse.main.feels_like,
         weather: jsonResponse.weather[0].description,
       };
-
       return result;
-    } catch (err) {
+    }
+    catch (err) {
       throw err;
     }
   };
@@ -40,6 +43,7 @@ export default function SearchBox({ updateInfo }) {
       updateInfo(newInfo);
       setError(false);
       setCity("");
+      // eslint-disable-next-line
     } catch (err) {
       setError(true);
     }
